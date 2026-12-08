@@ -13,7 +13,7 @@ services:
       langfuse-clickhouse:
         condition: service_healthy
     environment: &langfuse-worker-env
-      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_URL: ${LANGFUSE_NEXTAUTH_URL:-http://localhost:3000}
       DATABASE_URL: postgresql://${LANGFUSE_POSTGRES_USER:-root}:${LANGFUSE_POSTGRES_PASSWORD:?Set LANGFUSE_POSTGRES_PASSWORD}@langfuse-postgres:5432/postgres
       SALT: ${LANGFUSE_SALT:?Set LANGFUSE_SALT}
       ENCRYPTION_KEY: ${LANGFUSE_ENCRYPTION_KEY:?Set LANGFUSE_ENCRYPTION_KEY}
@@ -38,7 +38,7 @@ services:
       LANGFUSE_S3_BATCH_EXPORT_BUCKET: langfuse
       LANGFUSE_S3_BATCH_EXPORT_REGION: auto
       LANGFUSE_S3_BATCH_EXPORT_ENDPOINT: http://langfuse-minio:9000
-      LANGFUSE_S3_BATCH_EXPORT_EXTERNAL_ENDPOINT: http://localhost:9000
+      LANGFUSE_S3_BATCH_EXPORT_EXTERNAL_ENDPOINT: ${LANGFUSE_S3_BATCH_EXPORT_EXTERNAL_ENDPOINT:-http://localhost:9000}
       LANGFUSE_S3_BATCH_EXPORT_ACCESS_KEY_ID: root
       LANGFUSE_S3_BATCH_EXPORT_SECRET_ACCESS_KEY: ${LANGFUSE_MINIO_ROOT_PASSWORD:?Set LANGFUSE_MINIO_ROOT_PASSWORD}
       LANGFUSE_S3_BATCH_EXPORT_FORCE_PATH_STYLE: "true"
@@ -138,7 +138,7 @@ services:
       timeout: 3s # 最多等待命令执行3秒
       retries: 10 # 超时或失败后重试的次数
     environment: # 启动容器时向它注入环境变量
-      POSTGRES_USER: ${LANGFUSE_POSTGRES_USER:-} # 账号 ,:后面是默认值，-代表没有给值的话为空
+      POSTGRES_USER: ${LANGFUSE_POSTGRES_USER:-root} # 账号，未配置时默认为 root
       POSTGRES_PASSWORD: ${LANGFUSE_POSTGRES_PASSWORD} # 密码
       POSTGRES_DB: postgres # 默认数据库
       TZ: Asia/Shanghai # 容器操作系统时区
